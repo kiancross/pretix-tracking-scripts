@@ -14,7 +14,10 @@
     // choice only once the page has loaded, so the listener below loads
     // Google's script only once the visitor consents.
     document.addEventListener("pretix:cookie-consent:change", function (event) {
-        var isAllowed =
+        // pretix sends null when the organiser has turned off its cookie
+        // dialog, for example because no law requires one where the shop
+        // runs. The script then runs for every visitor.
+        var isAllowed = event.detail === null ||
             !!(event.detail || {}).tracking_scripts_google_analytics;
 
         // Google's script sends nothing while this flag is set, which stops
