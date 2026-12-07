@@ -30,10 +30,10 @@ jobs:
         run: uv sync --locked
 
       - name: Check Import Order
-        run: uv run isort -c .
+        run: uv run ruff check .
 
       - name: Check Code Style
-        run: uv run black --check .
+        run: uv run ruff format --check .
 
   test:
     runs-on: ubuntu-latest

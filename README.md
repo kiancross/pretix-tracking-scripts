@@ -49,8 +49,8 @@ pip install -e .
 To automate code styling, run the following commands:
 
 ```bash
-uv run isort .
-uv run black .
+uv run ruff check --fix .
+uv run ruff format .
 ```
 
 ### Automated Testing
