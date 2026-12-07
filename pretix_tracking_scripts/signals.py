@@ -72,6 +72,12 @@ def register_cookie_providers_signal(sender, **kwargs):
 
 @receiver(html_head, dispatch_uid="tracking_scripts_html_head")
 def html_head_signal(sender, request, **kwargs):
+    # pretix sets this flag on pages that ask for payment details. PCI DSS
+    # requires every script on such a page to be authorised and listed, so
+    # pretix asks plugins to add no script that the payment does not need.
+    if getattr(request, "pci_dss_payment_page", False):
+        return ""
+
     header_content = []
     nonce = secrets.token_urlsafe()
     nonce_source = f"'nonce-{nonce}'"
