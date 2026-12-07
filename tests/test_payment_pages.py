@@ -41,7 +41,7 @@ class TestPaymentPages(TestBase):
         )
 
         assert response.status_code == 200
-        assert b"https://www.googletagmanager.com/gtm.js" not in response.content
+        assert b"https://www.googletagmanager.com/gtag/js" not in response.content
         assert b"https://connect.facebook.net/en_US/fbevents.js" not in response.content
         assert "www.googletagmanager.com" not in response["Content-Security-Policy"]
         assert "https://connect.facebook.net" not in response["Content-Security-Policy"]
@@ -62,7 +62,7 @@ class TestPaymentPages(TestBase):
         )
 
         assert response.status_code == 200
-        assert b"https://www.googletagmanager.com/gtm.js" in response.content
+        assert b"https://www.googletagmanager.com/gtag/js" in response.content
         assert b"https://connect.facebook.net/en_US/fbevents.js" in response.content
         assert "www.googletagmanager.com" in response["Content-Security-Policy"]
         assert "https://connect.facebook.net" in response["Content-Security-Policy"]

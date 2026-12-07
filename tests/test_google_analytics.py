@@ -15,7 +15,7 @@ class TestGoogleAnalytics(TestBase):
     def test_disabled(self, client, organizer, event):
         response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
 
-        assert b"https://www.googletagmanager.com/gtm.js" not in response.content
+        assert b"https://www.googletagmanager.com/gtag/js" not in response.content
         assert "www.googletagmanager.com" not in response["Content-Security-Policy"]
 
     def test_enabled(self, client, organizer, event):
@@ -24,7 +24,7 @@ class TestGoogleAnalytics(TestBase):
         response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
 
         assert response.status_code == 200
-        assert b"https://www.googletagmanager.com/gtm.js" in response.content
+        assert b"https://www.googletagmanager.com/gtag/js" in response.content
         assert b"123456789101" in response.content
 
     def test_enabled_headers(self, client, organizer, event):
@@ -52,7 +52,7 @@ class TestGoogleAnalytics(TestBase):
         response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
 
         config_match = re.search(
-            r'gtag\("config", (".*")\);', response.content.decode()
+            r"var measurementId = (\".*\");", response.content.decode()
         )
 
         assert config_match

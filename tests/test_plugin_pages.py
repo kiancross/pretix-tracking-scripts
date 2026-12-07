@@ -57,6 +57,6 @@ class TestPluginPages(TestBase):
 
         nonce_match = re.search("nonce-([^ ']+)", response["Content-Security-Policy"])
 
-        assert b"https://www.googletagmanager.com/gtm.js" in response.content
+        assert b"https://www.googletagmanager.com/gtag/js" in response.content
         assert nonce_match
         assert nonce_match.group(1) in response.content.decode()

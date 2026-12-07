@@ -1,20 +1,41 @@
-<script nonce="{{ nonce }}">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":
-new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
-"https://www.googletagmanager.com/gtm.js?id="+i+dl;var n=d.querySelector("[nonce]");
-n&&j.setAttribute("nonce",n.nonce||n.getAttribute("nonce"));f.parentNode.insertBefore(j,f);
-})(window,document,"script","dataLayer","{{ measurements_id|escapejs }}");</script>
-
 <script nonce="{{ nonce }}">
-window["ga-disable-{{ measurements_id|escapejs }}"] = true;
+(function () {
+    var measurementId = "{{ measurements_id|escapejs }}";
+    var isLoaded = false;
 
-document.addEventListener("pretix:cookie-consent:change", function (e) {
-    window["ga-disable-{{ measurements_id|escapejs }}"] =
-        !(e.detail || {}).tracking_scripts_google_analytics;
-});
+    window.dataLayer = window.dataLayer || [];
 
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "{{ measurements_id|escapejs }}");
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    // Google's script sends the page view as soon as it runs, and drops it if
+    // the visitor has not consented by then. pretix reads the visitor's
+    // choice only once the page has loaded, so the listener below loads
+    // Google's script only once the visitor consents.
+    document.addEventListener("pretix:cookie-consent:change", function (event) {
+        var isAllowed =
+            !!(event.detail || {}).tracking_scripts_google_analytics;
+
+        // Google's script sends nothing while this flag is set, which stops
+        // it if the visitor withdraws consent.
+        window["ga-disable-" + measurementId] = !isAllowed;
+
+        if (isLoaded || !isAllowed) {
+            return;
+        }
+
+        isLoaded = true;
+
+        gtag("js", new Date());
+        gtag("config", measurementId);
+
+        var script = document.createElement("script");
+        script.async = true;
+        script.nonce = "{{ nonce }}";
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" +
+            encodeURIComponent(measurementId);
+        document.head.appendChild(script);
+    });
+})();
 </script>

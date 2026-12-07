@@ -1,0 +1,70 @@
+#
+# Copyright (C) 2026 Kian Cross
+#
+
+import pytest
+
+from .browser import GOOGLE_ANALYTICS_ID, tracking_browser
+from .utils import TestBase
+
+
+@pytest.mark.django_db(transaction=True)
+class TestBrowser(TestBase):
+    def test_google_analytics_consent(self, live_server, organizer, event):
+        """
+        Check that Google Analytics sends nothing before the visitor consents,
+        and a page view on the page where the visitor consents and on each
+        page after it.
+        """
+
+        organizer.settings.cookie_consent = True
+        event.settings.tracking_scripts_google_analytics = GOOGLE_ANALYTICS_ID
+
+        with tracking_browser(live_server.url) as browser:
+            browser.visit("/TO/TE/")
+            assert browser.wait_for_requests([]) == []
+
+            browser.consent_to("tracking_scripts_google_analytics")
+            assert browser.wait_for_requests(
+                ["Google Analytics script", "Google Analytics page_view"]
+            ) == ["Google Analytics page_view", "Google Analytics script"]
+
+            browser.visit("/TO/TE/")
+            assert browser.wait_for_requests(
+                ["Google Analytics script", "Google Analytics page_view"]
+            ) == ["Google Analytics page_view", "Google Analytics script"]
+
+            assert browser.csp_violations == []
+
+    def test_google_analytics_slow_consent(self, live_server, organizer, event):
+        """
+        Check that Google Analytics sends a page view on a return visit when
+        pretix's cookie consent script runs after Google's script would have
+        run, as it can when the browser has Google's script cached.
+        """
+
+        organizer.settings.cookie_consent = True
+        event.settings.tracking_scripts_google_analytics = GOOGLE_ANALYTICS_ID
+
+        with tracking_browser(live_server.url) as browser:
+            browser.visit("/TO/TE/")
+            browser.consent_to("tracking_scripts_google_analytics")
+            browser.wait_for_requests(
+                ["Google Analytics script", "Google Analytics page_view"]
+            )
+
+            held_routes = []
+            browser.page.route(
+                "**/cookieconsent.js", lambda route: held_routes.append(route)
+            )
+            browser.page.goto(live_server.url + "/TO/TE/", wait_until="commit")
+            browser.page.wait_for_timeout(3000)
+
+            for route in held_routes:
+                route.continue_()
+
+            assert browser.wait_for_requests(
+                ["Google Analytics script", "Google Analytics page_view"]
+            ) == ["Google Analytics page_view", "Google Analytics script"]
+
+            assert browser.csp_violations == []

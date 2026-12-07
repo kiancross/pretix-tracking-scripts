@@ -62,3 +62,12 @@ To execute the automated tests, run the following command:
 ```bash
 uv run pytest tests
 ```
+
+The browser tests run the tracking scripts in Chromium, and are skipped if
+Chromium is not installed. They download the two scripts from Google and Meta,
+but answer every other request to Google and Meta themselves, so they send no
+tracking data. To install Chromium, run the following command:
+
+```bash
+uv run playwright install --only-shell chromium
+```
