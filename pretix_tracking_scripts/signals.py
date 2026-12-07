@@ -68,6 +68,7 @@ def register_cookie_providers_signal(sender, **kwargs):
                 identifier="tracking_scripts_meta_pixel",
                 provider_name="Meta Pixel",
                 usage_classes=[UsageClass.MARKETING],
+                privacy_url="https://www.facebook.com/privacy/policy/",
             )
         )
 

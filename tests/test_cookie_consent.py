@@ -30,4 +30,5 @@ class TestCookieConsent(TestBase):
 
         assert b'name="tracking_scripts_google_analytics"' in response.content
         assert b'name="tracking_scripts_meta_pixel"' in response.content
+        assert b"//www.facebook.com/privacy/policy/" in response.content
         assert b"{}).tracking_scripts_meta_pixel ?" in response.content
