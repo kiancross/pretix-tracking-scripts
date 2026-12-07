@@ -36,7 +36,7 @@ class SettingsView(EventSettingsViewMixin, EventSettingsFormView):
     model = Event
     form_class = TrackingScriptsSettingsForm
     template_name = "pretix_tracking_scripts/settings.html"
-    permission = "can_change_event_settings"
+    permission = "event.settings.general:write"
 
     def get_success_url(self):
         return reverse(
