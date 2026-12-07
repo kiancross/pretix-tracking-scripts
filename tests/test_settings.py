@@ -15,16 +15,14 @@ class TestSettings(TestBase):
         client.login(email="foo@example.com", password="bar")
 
         response = client.get(
-            "/control/event/%s/%s/settings/tracking-scripts/"
-            % (organizer.slug, event.slug)
+            f"/control/event/{organizer.slug}/{event.slug}/settings/tracking-scripts/"
         )
 
         assert response.status_code == 200
         assert b"Tracking Scripts" in response.content
 
         response = client.post(
-            "/control/event/%s/%s/settings/tracking-scripts/"
-            % (organizer.slug, event.slug),
+            f"/control/event/{organizer.slug}/{event.slug}/settings/tracking-scripts/",
             {
                 "tracking_scripts_google_analytics": "123456789101",
                 "tracking_scripts_meta_pixel": "23982392328293823967",
@@ -40,8 +38,7 @@ class TestSettings(TestBase):
         assert event.settings.get("tracking_scripts_on_payment_pages", as_type=bool)
 
         response = client.get(
-            "/control/event/%s/%s/settings/tracking-scripts/"
-            % (organizer.slug, event.slug)
+            f"/control/event/{organizer.slug}/{event.slug}/settings/tracking-scripts/"
         )
 
         assert response.status_code == 200
@@ -51,7 +48,7 @@ class TestSettings(TestBase):
         client.login(email="foo@example.com", password="bar")
 
         response = client.get(
-            "/control/event/%s/%s/settings/plugins" % (organizer.slug, event.slug)
+            f"/control/event/{organizer.slug}/{event.slug}/settings/plugins"
         )
 
         assert response.status_code == 200

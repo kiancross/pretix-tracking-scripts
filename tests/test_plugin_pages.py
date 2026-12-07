@@ -53,7 +53,7 @@ class TestPluginPages(TestBase):
 
         event.settings.tracking_scripts_google_analytics = "123456789101"
 
-        response = client.get("/%s/%s/plugin-page/" % (organizer.slug, event.slug))
+        response = client.get(f"/{organizer.slug}/{event.slug}/plugin-page/")
 
         nonce_match = re.search("nonce-([^ ']+)", response["Content-Security-Policy"])
 

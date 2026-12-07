@@ -36,8 +36,8 @@ class TestPaymentPages(TestBase):
         event.settings.tracking_scripts_meta_pixel = "9088776652899827"
 
         response = client.get(
-            "/%s/%s/order/%s/%s/pay/change"
-            % (organizer.slug, event.slug, order.code, order.secret)
+            f"/{organizer.slug}/{event.slug}/order/{order.code}/{order.secret}"
+            "/pay/change"
         )
 
         assert response.status_code == 200
@@ -57,8 +57,8 @@ class TestPaymentPages(TestBase):
         event.settings.tracking_scripts_on_payment_pages = True
 
         response = client.get(
-            "/%s/%s/order/%s/%s/pay/change"
-            % (organizer.slug, event.slug, order.code, order.secret)
+            f"/{organizer.slug}/{event.slug}/order/{order.code}/{order.secret}"
+            "/pay/change"
         )
 
         assert response.status_code == 200
