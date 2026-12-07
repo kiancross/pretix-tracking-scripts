@@ -122,7 +122,6 @@ def html_head_signal(sender, request, **kwargs):
             request,
             {
                 "script-src": [nonce_source, "https://connect.facebook.net"],
-                "style-src": [nonce_source],
                 "connect-src": ["https://www.facebook.com/tr/"],
                 "img-src": ["https://www.facebook.com"],
                 "frame-src": ["https://www.facebook.com"],

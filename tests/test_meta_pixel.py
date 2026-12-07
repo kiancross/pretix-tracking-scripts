@@ -42,3 +42,16 @@ class TestMetaPixel(TestBase):
 
         assert nonce_match
         assert nonce_match.group(1) in response.content.decode()
+
+    def test_no_script_fallback(self, client, organizer, event):
+        """
+        Check that a browser without JavaScript, which cannot give consent,
+        reports nothing to Meta.
+        """
+
+        event.settings.tracking_scripts_meta_pixel = "9088776652899827"
+
+        response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
+
+        assert b"https://connect.facebook.net/en_US/fbevents.js" in response.content
+        assert b"https://www.facebook.com/tr" not in response.content
