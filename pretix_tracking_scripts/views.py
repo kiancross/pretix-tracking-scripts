@@ -31,6 +31,14 @@ class TrackingScriptsSettingsForm(SettingsForm):
         min_length=10,
     )
 
+    tracking_scripts_on_payment_pages = forms.BooleanField(
+        label=_("Add the scripts to payment pages"),
+        required=False,
+        help_text=_(
+            "By default, the scripts are left off pages that ask for payment details. Turn this on only if buyers never enter card details on this shop's own pages, for example because it takes bank transfers only, or because its payment provider sends buyers to the provider's own page. Otherwise, PCI DSS requires every script on such a page to be authorised and listed."
+        ),
+    )
+
 
 class SettingsView(EventSettingsViewMixin, EventSettingsFormView):
     model = Event

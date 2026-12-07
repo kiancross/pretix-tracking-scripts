@@ -45,3 +45,24 @@ class TestPaymentPages(TestBase):
         assert b"https://connect.facebook.net/en_US/fbevents.js" not in response.content
         assert "www.googletagmanager.com" not in response["Content-Security-Policy"]
         assert "https://connect.facebook.net" not in response["Content-Security-Policy"]
+
+    def test_scripts_added_when_allowed(self, client, organizer, event, order):
+        """
+        Check that a page asking for payment details has the tracking scripts
+        when the event allows them on payment pages.
+        """
+
+        event.settings.tracking_scripts_google_analytics = "123456789101"
+        event.settings.tracking_scripts_meta_pixel = "9088776652899827"
+        event.settings.tracking_scripts_on_payment_pages = True
+
+        response = client.get(
+            "/%s/%s/order/%s/%s/pay/change"
+            % (organizer.slug, event.slug, order.code, order.secret)
+        )
+
+        assert response.status_code == 200
+        assert b"https://www.googletagmanager.com/gtm.js" in response.content
+        assert b"https://connect.facebook.net/en_US/fbevents.js" in response.content
+        assert "www.googletagmanager.com" in response["Content-Security-Policy"]
+        assert "https://connect.facebook.net" in response["Content-Security-Policy"]

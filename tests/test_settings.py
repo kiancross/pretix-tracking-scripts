@@ -28,6 +28,7 @@ class TestSettings(TestBase):
             {
                 "tracking_scripts_google_analytics": "123456789101",
                 "tracking_scripts_meta_pixel": "23982392328293823967",
+                "tracking_scripts_on_payment_pages": "on",
             },
             follow=True,
         )
@@ -36,6 +37,7 @@ class TestSettings(TestBase):
         assert b"Your changes have been saved." in response.content
         assert event.settings.tracking_scripts_google_analytics == "123456789101"
         assert event.settings.tracking_scripts_meta_pixel == "23982392328293823967"
+        assert event.settings.get("tracking_scripts_on_payment_pages", as_type=bool)
 
         response = client.get(
             "/control/event/%s/%s/settings/tracking-scripts/"

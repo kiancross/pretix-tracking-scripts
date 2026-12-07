@@ -74,7 +74,12 @@ def html_head_signal(sender, request, **kwargs):
     # pretix sets this flag on pages that ask for payment details. PCI DSS
     # requires every script on such a page to be authorised and listed, so
     # pretix asks plugins to add no script that the payment does not need.
-    if getattr(request, "pci_dss_payment_page", False):
+    is_payment_page = getattr(request, "pci_dss_payment_page", False)
+    is_allowed_on_payment_pages = sender.settings.get(
+        "tracking_scripts_on_payment_pages", as_type=bool, default=False
+    )
+
+    if is_payment_page and not is_allowed_on_payment_pages:
         return ""
 
     header_content = []
