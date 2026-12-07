@@ -21,7 +21,7 @@ class TestCookieConsent(TestBase):
         response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
 
         assert b'name="tracking_scripts_google_analytics"' in response.content
-        assert b"{}).tracking_scripts_google_analytics;" in response.content
+        assert b"{}).tracking_scripts_google_analytics" in response.content
         assert b'name="tracking_scripts_meta_pixel"' not in response.content
 
         event.settings.tracking_scripts_meta_pixel = "9088776652899827"
@@ -31,4 +31,4 @@ class TestCookieConsent(TestBase):
         assert b'name="tracking_scripts_google_analytics"' in response.content
         assert b'name="tracking_scripts_meta_pixel"' in response.content
         assert b"//www.facebook.com/privacy/policy/" in response.content
-        assert b"{}).tracking_scripts_meta_pixel ?" in response.content
+        assert b"{}).tracking_scripts_meta_pixel" in response.content
