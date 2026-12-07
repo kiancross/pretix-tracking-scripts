@@ -18,7 +18,7 @@ class TestCookieConsent(TestBase):
         organizer.settings.cookie_consent = True
         event.settings.tracking_scripts_google_analytics = "123456789101"
 
-        response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
+        response = client.get(f"/{organizer.slug}/{event.slug}/", follow=True)
 
         assert b'name="tracking_scripts_google_analytics"' in response.content
         assert b"{}).tracking_scripts_google_analytics" in response.content
@@ -26,7 +26,7 @@ class TestCookieConsent(TestBase):
 
         event.settings.tracking_scripts_meta_pixel = "9088776652899827"
 
-        response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
+        response = client.get(f"/{organizer.slug}/{event.slug}/", follow=True)
 
         assert b'name="tracking_scripts_google_analytics"' in response.content
         assert b'name="tracking_scripts_meta_pixel"' in response.content
