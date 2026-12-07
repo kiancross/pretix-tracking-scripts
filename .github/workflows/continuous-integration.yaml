@@ -21,33 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.11"
 
-      - uses: Gr1N/setup-poetry@v8
-
-      - name: Get Poetry Cache Directory
-        id: poetry-cache
-        run: echo "dir=$(poetry config cache-dir)" >> $GITHUB_OUTPUT
-
-      - name: Restore Poetry Cache
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.poetry-cache.outputs.dir }}
-          key: poetry-${{ runner.os }}-${{ hashFiles('**/pyproject.toml') }}
-          restore-keys: |
-            poetry-${{ runner.os }}-
-
       - name: Install Dependencies
-        run: poetry install
+        run: uv sync --locked
 
       - name: Check Import Order
-        run: poetry run isort -c .
+        run: uv run isort -c .
 
       - name: Check Code Style
-        run: poetry run black --check .
+        run: uv run black --check .
 
   test:
     runs-on: ubuntu-latest
@@ -55,33 +41,19 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.11"
 
-      - uses: Gr1N/setup-poetry@v8
-
-      - name: Get Poetry Cache Directory
-        id: poetry-cache
-        run: echo "dir=$(poetry config cache-dir)" >> $GITHUB_OUTPUT
-
-      - name: Restore Poetry Cache
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.poetry-cache.outputs.dir }}
-          key: poetry-${{ runner.os }}-${{ hashFiles('**/pyproject.toml') }}
-          restore-keys: |
-            poetry-${{ runner.os }}-
-
       - name: Install Dependencies
-        run: poetry install
+        run: uv sync --locked
 
       - name: Run Tests
-        run: poetry run coverage run --include 'pretix_tracking_scripts/*' -m pytest tests
+        run: uv run coverage run --include 'pretix_tracking_scripts/*' -m pytest tests
 
       - name: Generage Code Coverage Report
-        run: poetry run coverage xml
+        run: uv run coverage xml
 
       - name: Upload Code Coverage Report
         uses: codecov/codecov-action@v5
@@ -95,31 +67,16 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.11"
 
-      - uses: Gr1N/setup-poetry@v8
-
-      - name: Get Poetry Cache Directory
-        id: poetry-cache
-        run: echo "dir=$(poetry config cache-dir)" >> $GITHUB_OUTPUT
-
-      - name: Restore Poetry Cache
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.poetry-cache.outputs.dir }}
-          key: poetry-${{ runner.os }}-${{ hashFiles('**/pyproject.toml') }}
-          restore-keys: |
-            poetry-${{ runner.os }}-
-
-      - name: Install Dependencies
-        run: poetry install
-
       - name: Build Package
-        run: poetry build
+        run: uv build
 
       - name: Publish Package
         if: github.event_name == 'release'
-        run: poetry publish -u __token__ -p ${{ secrets.PYPI_API_KEY }}
+        run: uv publish
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_KEY }}
