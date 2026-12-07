@@ -2,6 +2,7 @@
 # Copyright (C) 2025 Kian Cross
 #
 
+import json
 import re
 
 import pytest
@@ -55,3 +56,15 @@ class TestMetaPixel(TestBase):
 
         assert b"https://connect.facebook.net/en_US/fbevents.js" in response.content
         assert b"https://www.facebook.com/tr" not in response.content
+
+    def test_id_in_script(self, client, organizer, event):
+        """Check that the script receives the dataset ID exactly as saved."""
+
+        event.settings.tracking_scripts_meta_pixel = '90887"665\\2899827'
+
+        response = client.get("/%s/%s/" % (organizer.slug, event.slug), follow=True)
+
+        init_match = re.search(r'fbq\("init", (".*")\);', response.content.decode())
+
+        assert init_match
+        assert json.loads(init_match.group(1)) == '90887"665\\2899827'

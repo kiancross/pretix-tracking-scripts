@@ -7,7 +7,6 @@ import secrets
 from django.dispatch import receiver
 from django.template.loader import render_to_string
 from django.urls import resolve, reverse
-from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 from pretix.base.middleware import add_to_response_csp_via_request
 from pretix.control.signals import nav_event_settings
@@ -16,11 +15,11 @@ from pretix.presale.signals import html_head, register_cookie_providers
 
 
 def _get_google_analytics_measurements_id(event):
-    return escape(event.settings.get("tracking_scripts_google_analytics") or "") or None
+    return event.settings.get("tracking_scripts_google_analytics") or None
 
 
 def _get_meta_pixel_dataset_id(event):
-    return escape(event.settings.get("tracking_scripts_meta_pixel") or "") or None
+    return event.settings.get("tracking_scripts_meta_pixel") or None
 
 
 @receiver(nav_event_settings, dispatch_uid="tracking_scripts_nav_event_settings")

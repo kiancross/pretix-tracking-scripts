@@ -15,7 +15,7 @@ document.addEventListener("pretix:cookie-consent:change", function (e) {
 
     if (!facebookPixelInitialised) {
         facebookPixelInitialised = true;
-        fbq("init", "{{ dataset_id }}");
+        fbq("init", "{{ dataset_id|escapejs }}");
         fbq("track", "PageView");
     }
 });
