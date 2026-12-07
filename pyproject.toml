@@ -10,7 +10,7 @@ repository = "https://github.com/kiancross/pretix-tracking-scripts"
 [tool.poetry.dependencies]
 python = "^3.11"
 pretix = "*"
-django = "^4.2.15"
+django = ">=4.2.15"
 
 [tool.poetry.group.dev.dependencies]
 black = "^24.10.0"
