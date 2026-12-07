@@ -55,4 +55,4 @@ class TestSettings(TestBase):
         )
 
         assert response.status_code == 200
-        assert b"Pretix Tracking Scripts" in response.content
+        assert b"pretix Tracking Scripts" in response.content

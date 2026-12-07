@@ -40,7 +40,7 @@ This plugin for [pretix](https://github.com/pretix/pretix) enables the addition 
     uv sync
     ```
 
-If Pretix is not running within a virtual Python environment, or if your plugin and Pretix are operating in separate environments, you may want to install this plugin globally using the following command:
+If pretix is not running within a virtual Python environment, or if your plugin and pretix are operating in separate environments, you may want to install this plugin globally using the following command:
 
 ```bash
 pip install -e .

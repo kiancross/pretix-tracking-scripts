@@ -12,10 +12,10 @@ from pretix.base.plugins import PluginConfig
 class PluginApp(PluginConfig):
     default = True
     name = "pretix_tracking_scripts"
-    verbose_name = "Pretix Tracking Scripts"
+    verbose_name = "pretix Tracking Scripts"
 
     class PretixPluginMeta:
-        name = gettext_lazy("Pretix Tracking Scripts")
+        name = gettext_lazy("pretix Tracking Scripts")
         author = "Kian Cross"
         visible = True
         version = importlib.metadata.version("pretix_tracking_scripts")
