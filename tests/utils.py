@@ -35,10 +35,14 @@ class TestBase:
     def team(self, organizer, event, admin_user):
         team = Team.objects.create(
             organizer=organizer,
-            can_create_events=True,
-            can_change_event_settings=True,
-            can_change_items=True,
-            can_change_organizer_settings=True,
+            limit_event_permissions={
+                "event.settings.general:write": True,
+                "event.items:write": True,
+            },
+            limit_organizer_permissions={
+                "organizer.events:create": True,
+                "organizer.settings.general:write": True,
+            },
         )
         team.members.add(admin_user)
         team.limit_events.add(event)

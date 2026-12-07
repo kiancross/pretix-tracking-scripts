@@ -9,7 +9,7 @@ repository = "https://github.com/kiancross/pretix-tracking-scripts"
 
 [tool.poetry.dependencies]
 python = "^3.11"
-pretix = "*"
+pretix = ">=2026.10.0"
 django = ">=4.2.15"
 
 [tool.poetry.group.dev.dependencies]
