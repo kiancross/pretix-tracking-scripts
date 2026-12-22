@@ -35,7 +35,7 @@ This plugin for [pretix](https://github.com/pretix/pretix) enables the addition 
  3. Install the plugin and dependencies:
 
     ```bash
-    poetry install
+    uv sync
     ```
 
 If Pretix is not running within a virtual Python environment, or if your plugin and Pretix are operating in separate environments, you may want to install this plugin globally using the following command:
@@ -49,8 +49,8 @@ pip install -e .
 To automate code styling, run the following commands:
 
 ```bash
-poetry run isort .
-poetry run black .
+uv run isort .
+uv run black .
 ```
 
 ### Automated Testing
@@ -58,5 +58,5 @@ poetry run black .
 To execute the automated tests, run the following command:
 
 ```bash
-poetry run py.test tests
+uv run pytest tests
 ```
