@@ -33,6 +33,10 @@ class TestPaymentPages(TestBase):
         event.settings.tracking_scripts_google_analytics = "123456789101"
         event.settings.tracking_scripts_meta_pixel = "9088776652899827"
 
+        # Allow the scripts on order pages, so that only the payment check
+        # can omit them.
+        event.settings.tracking_scripts_on_sensitive_pages = True
+
         response = client.get(
             "/%s/%s/order/%s/%s/pay/change"
             % (organizer.slug, event.slug, order.code, order.secret)
@@ -47,7 +51,10 @@ class TestPaymentPages(TestBase):
     def test_scripts_added_when_allowed(self, client, organizer, event, order):
         event.settings.tracking_scripts_google_analytics = "123456789101"
         event.settings.tracking_scripts_meta_pixel = "9088776652899827"
+
+        # This is both a payment and sensitive page, so it needs both settings.
         event.settings.tracking_scripts_on_payment_pages = True
+        event.settings.tracking_scripts_on_sensitive_pages = True
 
         response = client.get(
             "/%s/%s/order/%s/%s/pay/change"

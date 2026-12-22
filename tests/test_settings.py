@@ -29,6 +29,7 @@ class TestSettings(TestBase):
                 "tracking_scripts_google_analytics": "123456789101",
                 "tracking_scripts_meta_pixel": "23982392328293823967",
                 "tracking_scripts_on_payment_pages": "on",
+                "tracking_scripts_on_sensitive_pages": "on",
             },
             follow=True,
         )
@@ -38,6 +39,7 @@ class TestSettings(TestBase):
         assert event.settings.tracking_scripts_google_analytics == "123456789101"
         assert event.settings.tracking_scripts_meta_pixel == "23982392328293823967"
         assert event.settings.get("tracking_scripts_on_payment_pages", as_type=bool)
+        assert event.settings.get("tracking_scripts_on_sensitive_pages", as_type=bool)
 
         response = client.get(
             "/control/event/%s/%s/settings/tracking-scripts/"

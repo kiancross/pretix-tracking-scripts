@@ -35,7 +35,15 @@ class TrackingScriptsSettingsForm(SettingsForm):
         label=_("Add the scripts to payment pages"),
         required=False,
         help_text=_(
-            "Turn this on only if your shop never asks for card details. Otherwise, PCI DSS requires every script on these pages to be authorised."
+            "Turn this on only if your shop never asks for card details. Otherwise, PCI DSS requires every script on these pages to be authorised. Most payment pages also need the setting below."
+        ),
+    )
+
+    tracking_scripts_on_sensitive_pages = forms.BooleanField(
+        label=_("Add the scripts to checkout, order, and ticket pages"),
+        required=False,
+        help_text=_(
+            "Google and Meta receive each page's address, and anyone with an order page's address can open the order."
         ),
     )
 

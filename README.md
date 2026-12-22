@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/github/license/kiancross/pretix-tracking-scripts)](https://github.com/kiancross/pretix-tracking-scripts/blob/master/LICENSE)
 [![codecov](https://codecov.io/gh/kiancross/pretix-tracking-scripts/graph/badge.svg?token=PHpYdVTJ3H)](https://codecov.io/gh/kiancross/pretix-tracking-scripts)
 
-This plugin for [pretix](https://github.com/pretix/pretix) enables the addition of tracking scripts, including [Google Analytics](https://developers.google.com/analytics) and [Meta Pixel](https://www.facebook.com/business/tools/meta-pixel), to your store. It supports cookie consent but does not hide sensitive URLs, unlike the [official pretix solution](https://behind.pretix.eu/2019/02/02/trackers/).
+This plugin for [pretix](https://github.com/pretix/pretix) enables the addition of tracking scripts, including [Google Analytics](https://developers.google.com/analytics) and [Meta Pixel](https://www.facebook.com/business/tools/meta-pixel), to your store. It supports cookie consent. By default, the scripts are left off the checkout, and off pages whose address gives access to an order.
 
 ## Installation
 
@@ -24,6 +24,8 @@ This plugin for [pretix](https://github.com/pretix/pretix) enables the addition 
     Tracking scripts are only included when a value is provided.
 
     By default, the scripts are left off payment pages, to meet the card industry's rules (PCI DSS). If your shop never asks for card details, you can turn on "Add the scripts to payment pages".
+
+    By default, the scripts are also left off checkout, order, and ticket pages, and voucher links, because Google and Meta receive each page's address. To add them, turn on "Add the scripts to checkout, order, and ticket pages". Payment pages usually need both settings.
 
 > [!IMPORTANT]
 > This plugin requires pretix `2026.10.0` or newer, and sets no upper limit on the pretix version. It is intended to remain compatible with future pretix releases, and an upper limit would unnecessarily restrict where it can be used. The plugin has been explicitly tested with pretix `2026.10.0`. If you encounter any issues when using it with a later pretix release, please [open an issue](https://github.com/kiancross/pretix-tracking-scripts/issues/new) on this repository.

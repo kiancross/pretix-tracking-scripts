@@ -23,6 +23,19 @@ def _get_meta_pixel_dataset_id(event):
     return escape(event.settings.get("tracking_scripts_meta_pixel") or "") or None
 
 
+def _is_sensitive_page(request):
+    match = request.resolver_match
+
+    # pretix and its payment plugins name these arguments in each address
+    # that gives access to an order, such as an order, ticket, or Stripe
+    # 3-D Secure page.
+    has_order_secret = "secret" in match.kwargs or "hash" in match.kwargs
+    is_checkout_page = match.view_name.startswith("presale:event.checkout")
+    has_voucher_code = "voucher" in request.GET
+
+    return has_order_secret or is_checkout_page or has_voucher_code
+
+
 @receiver(nav_event_settings, dispatch_uid="tracking_scripts_nav_event_settings")
 def navbar_event_settings(sender, request, **kwargs):
     url = resolve(request.path_info)
@@ -81,6 +94,16 @@ def html_head_signal(sender, request, **kwargs):
     )
 
     if is_payment_page and not is_allowed_on_payment_pages:
+        return ""
+
+    # Google and Meta receive each page's address, and anyone with the
+    # address of an order page can open the order. A voucher link holds a
+    # code that anyone can redeem.
+    is_allowed_on_sensitive_pages = sender.settings.get(
+        "tracking_scripts_on_sensitive_pages", as_type=bool, default=False
+    )
+
+    if _is_sensitive_page(request) and not is_allowed_on_sensitive_pages:
         return ""
 
     header_content = []
