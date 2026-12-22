@@ -13,7 +13,8 @@ s.parentNode.insertBefore(t,s)}(window, document,"script",
 (function () {
 var facebookPixelInitialised = false;
 document.addEventListener("pretix:cookie-consent:change", function (e) {
-    var isAllowed = !!(e.detail || {}).tracking_scripts_meta_pixel;
+    // pretix sends null when its cookie dialog is turned off.
+    var isAllowed = e.detail === null || !!e.detail.tracking_scripts_meta_pixel;
 
     if (facebookPixelInitialised) {
         fbq("consent", isAllowed ? "grant" : "revoke");
