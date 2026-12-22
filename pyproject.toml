@@ -1,6 +1,6 @@
 [project]
 name = "pretix-tracking-scripts"
-version = "1.0.2"
+version = "2.0.0"
 description = "Adds scripts for analytics and conversion tracking to pretix."
 authors = [{ name = "Kian Cross", email = "kian@kiancross.co.uk" }]
 license = "Apache-2.0"
