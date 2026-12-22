@@ -1,0 +1,30 @@
+#
+# Copyright (C) 2026 Kian Cross
+#
+
+version: 2
+
+updates:
+  - package-ecosystem: uv
+    directory: /
+    labels: [maintenance]
+    schedule:
+      interval: weekly
+    groups:
+      uv-patch-releases:
+        update-types: [patch]
+      uv-minor-releases:
+        update-types: [minor]
+      uv-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+        exclude-patterns: [pretix]
+
+  - package-ecosystem: github-actions
+    directory: /
+    labels: [maintenance]
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
