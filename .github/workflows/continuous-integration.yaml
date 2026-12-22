@@ -52,7 +52,7 @@ jobs:
       - name: Run Tests
         run: uv run coverage run --include 'pretix_tracking_scripts/*' -m pytest tests
 
-      - name: Generage Code Coverage Report
+      - name: Generate Code Coverage Report
         run: uv run coverage xml
 
       - name: Upload Code Coverage Report
