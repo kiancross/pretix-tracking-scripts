@@ -9,14 +9,10 @@ from django.template.loader import render_to_string
 from django.urls import resolve, reverse
 from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
-from pretix.base.middleware import _merge_csp, _parse_csp, _render_csp
+from pretix.base.middleware import add_to_response_csp_via_request
 from pretix.control.signals import nav_event_settings
 from pretix.presale.cookies import CookieProvider, UsageClass
-from pretix.presale.signals import (
-    html_head,
-    process_response,
-    register_cookie_providers,
-)
+from pretix.presale.signals import html_head, register_cookie_providers
 
 
 def _get_google_analytics_measurements_id(event):
@@ -77,58 +73,23 @@ def register_cookie_providers_signal(sender, **kwargs):
 @receiver(html_head, dispatch_uid="tracking_scripts_html_head")
 def html_head_signal(sender, request, **kwargs):
     header_content = []
+    nonce = secrets.token_urlsafe()
+    nonce_source = f"'nonce-{nonce}'"
 
-    request.tracking_scripts_nonce = secrets.token_urlsafe()
     measurements_id = _get_google_analytics_measurements_id(sender)
 
     if measurements_id:
-        request.tracking_scripts_output_content = True
         header_content.append(
             render_to_string(
                 "pretix_tracking_scripts/google_analytics.html",
-                {
-                    "nonce": request.tracking_scripts_nonce,
-                    "measurements_id": measurements_id,
-                },
+                {"nonce": nonce, "measurements_id": measurements_id},
             )
         )
 
-    dataset_id = _get_meta_pixel_dataset_id(sender)
-
-    if dataset_id:
-        request.tracking_scripts_output_content = True
-        header_content.append(
-            render_to_string(
-                "pretix_tracking_scripts/meta_pixel.html",
-                {"nonce": request.tracking_scripts_nonce, "dataset_id": dataset_id},
-            )
-        )
-
-    return "\n".join(header_content)
-
-
-@receiver(process_response, dispatch_uid="tracking_scripts_process_response")
-def process_response_signal(sender, request, response, **kwargs):
-    if not getattr(request, "tracking_scripts_output_content", None):
-        return response
-
-    if "Content-Security-Policy" in response:
-        headers = _parse_csp(response["Content-Security-Policy"])
-    else:
-        headers = {}
-
-    _merge_csp(
-        headers,
-        {
-            "script-src": [f"'nonce-{request.tracking_scripts_nonce}'"],
-            "style-src": [f"'nonce-{request.tracking_scripts_nonce}'"],
-        },
-    )
-
-    if _get_google_analytics_measurements_id(sender):
-        _merge_csp(
-            headers,
+        add_to_response_csp_via_request(
+            request,
             {
+                "script-src": [nonce_source],
                 "connect-src": [
                     "https://*.google-analytics.com",
                     "https://*.analytics.google.com",
@@ -141,18 +102,25 @@ def process_response_signal(sender, request, response, **kwargs):
             },
         )
 
-    if _get_meta_pixel_dataset_id(sender):
-        _merge_csp(
-            headers,
+    dataset_id = _get_meta_pixel_dataset_id(sender)
+
+    if dataset_id:
+        header_content.append(
+            render_to_string(
+                "pretix_tracking_scripts/meta_pixel.html",
+                {"nonce": nonce, "dataset_id": dataset_id},
+            )
+        )
+
+        add_to_response_csp_via_request(
+            request,
             {
-                "script-src": ["https://connect.facebook.net"],
+                "script-src": [nonce_source, "https://connect.facebook.net"],
+                "style-src": [nonce_source],
                 "connect-src": ["https://www.facebook.com/tr/"],
                 "img-src": ["https://www.facebook.com"],
                 "frame-src": ["https://www.facebook.com"],
             },
         )
 
-    if headers:
-        response["Content-Security-Policy"] = _render_csp(headers)
-
-    return response
+    return "\n".join(header_content)
