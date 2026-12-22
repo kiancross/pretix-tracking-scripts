@@ -23,6 +23,8 @@ This plugin for [pretix](https://github.com/pretix/pretix) enables the addition 
     
     Tracking scripts are only included when a value is provided.
 
+    By default, the scripts are left off payment pages, to meet the card industry's rules (PCI DSS). If your shop never asks for card details, you can turn on "Add the scripts to payment pages".
+
 > [!IMPORTANT]
 > This plugin requires pretix `2026.10.0` or newer, and sets no upper limit on the pretix version. It is intended to remain compatible with future pretix releases, and an upper limit would unnecessarily restrict where it can be used. The plugin has been explicitly tested with pretix `2026.10.0`. If you encounter any issues when using it with a later pretix release, please [open an issue](https://github.com/kiancross/pretix-tracking-scripts/issues/new) on this repository.
 

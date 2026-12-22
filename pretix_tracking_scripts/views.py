@@ -31,6 +31,14 @@ class TrackingScriptsSettingsForm(SettingsForm):
         min_length=10,
     )
 
+    tracking_scripts_on_payment_pages = forms.BooleanField(
+        label=_("Add the scripts to payment pages"),
+        required=False,
+        help_text=_(
+            "Turn this on only if your shop never asks for card details. Otherwise, PCI DSS requires every script on these pages to be authorised."
+        ),
+    )
+
 
 class SettingsView(EventSettingsViewMixin, EventSettingsFormView):
     model = Event
