@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/github/license/kiancross/pretix-tracking-scripts)](https://github.com/kiancross/pretix-tracking-scripts/blob/master/LICENSE)
 [![codecov](https://codecov.io/gh/kiancross/pretix-tracking-scripts/graph/badge.svg?token=PHpYdVTJ3H)](https://codecov.io/gh/kiancross/pretix-tracking-scripts)
 
-This plugin for [pretix](https://github.com/pretix/pretix) enables the addition of tracking scripts, including [Google Analytics](https://developers.google.com/analytics) and [Meta Pixel](https://www.facebook.com/business/tools/meta-pixel), to your store. It supports cookie consent. By default, the scripts are left off the checkout, and off pages whose address gives access to an order.
+This plugin for [pretix](https://github.com/pretix/pretix) enables the addition of tracking scripts, including [Google Analytics](https://developers.google.com/analytics) and [Meta Pixel](https://www.facebook.com/business/tools/meta-pixel), to your store. If pretix's cookie dialog is turned on, each script runs only once the visitor consents to it. By default, the scripts are left off the checkout, and off pages whose address gives access to an order.
 
 ## Installation
 

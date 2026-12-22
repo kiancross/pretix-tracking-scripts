@@ -14,7 +14,8 @@ window["ga-disable-{{ measurements_id }}"] = true;
 var isGoogleAnalyticsLoaded = false;
 
 document.addEventListener("pretix:cookie-consent:change", function (e) {
-    var isAllowed = !!(e.detail || {}).tracking_scripts_google_analytics;
+    // pretix sends null when its cookie dialog is turned off.
+    var isAllowed = e.detail === null || !!e.detail.tracking_scripts_google_analytics;
     window["ga-disable-{{ measurements_id }}"] = !isAllowed;
 
     if (isAllowed && !isGoogleAnalyticsLoaded) {
