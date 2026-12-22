@@ -20,7 +20,7 @@ class PluginApp(PluginConfig):
         visible = True
         version = importlib.metadata.version("pretix_tracking_scripts")
         category = "INTEGRATION"
-        compatibility = "pretix>=2023.6.2"
+        compatibility = "pretix>=2026.10.0"
 
         @property
         def description(self):
